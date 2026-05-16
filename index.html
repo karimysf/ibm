@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RepoPilot | IBM Bob Hackathon</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">RP</div>
+          <div>
+            <h1>RepoPilot</h1>
+            <p>Codebase onboarding and change impact assistant</p>
+          </div>
+        </div>
+
+        <label class="upload-zone" for="repoInput">
+          <span class="upload-icon">+</span>
+          <strong>Select repository folder</strong>
+          <span>All analysis runs locally in your browser.</span>
+          <input id="repoInput" type="file" webkitdirectory directory multiple />
+        </label>
+
+        <div class="status-panel">
+          <span id="repoName">No repository loaded</span>
+          <strong id="repoSummary">0 files indexed</strong>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-item active" data-tab="overview">Overview</button>
+          <button class="nav-item" data-tab="ask">Ask Codebase</button>
+          <button class="nav-item" data-tab="impact">Change Impact</button>
+          <button class="nav-item" data-tab="generate">Docs & Tests</button>
+          <button class="nav-item" data-tab="bob">IBM Bob Report</button>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <h2 id="pageTitle">Overview</h2>
+            <p id="pageSubtitle">Load a repository to generate a repo map, ask questions, and plan changes.</p>
+          </div>
+          <div class="top-actions">
+            <button id="exportBtn" class="primary" disabled>Export Report</button>
+          </div>
+        </header>
+
+        <section id="overview" class="tab active">
+          <div class="metrics">
+            <div class="metric"><span>Indexed files</span><strong id="metricFiles">0</strong></div>
+            <div class="metric"><span>Code lines</span><strong id="metricLines">0</strong></div>
+            <div class="metric"><span>Languages</span><strong id="metricLangs">0</strong></div>
+            <div class="metric"><span>Risk hotspots</span><strong id="metricRisks">0</strong></div>
+          </div>
+
+          <div class="split">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Architecture Map</h3>
+                <button id="copyMapBtn" class="icon-btn" title="Copy map" disabled>Copy</button>
+              </div>
+              <div id="architectureMap" class="map empty-state">Select a repository folder to build the architecture map.</div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>File Explorer</h3>
+                <input id="fileFilter" class="compact-input" placeholder="Filter files" disabled />
+              </div>
+              <div id="fileExplorer" class="file-list empty-state">No files indexed yet.</div>
+            </section>
+          </div>
+        </section>
+
+        <section id="ask" class="tab">
+          <section class="panel full">
+            <div class="panel-head">
+              <h3>Ask the Codebase</h3>
+              <button id="askPresetBtn" class="ghost small" disabled>Try architecture question</button>
+            </div>
+            <div class="chat">
+              <div id="answers" class="answers empty-state">Questions are answered from the local repo index. For deeper edits, copy the generated IBM Bob prompt.</div>
+              <form id="askForm" class="prompt-row">
+                <input id="questionInput" placeholder="Ask about authentication, routes, setup, tests, config, or a feature area" disabled />
+                <button class="primary" disabled id="askBtn">Ask</button>
+              </form>
+            </div>
+          </section>
+        </section>
+
+        <section id="impact" class="tab">
+          <div class="split">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Change Request</h3>
+              </div>
+              <label class="field">
+                <span>Primary file</span>
+                <select id="impactFile" disabled></select>
+              </label>
+              <label class="field">
+                <span>Change description</span>
+                <textarea id="impactDescription" rows="8" placeholder="Describe the feature, fix, migration, or refactor you want to plan." disabled></textarea>
+              </label>
+              <button id="impactBtn" class="primary wide" disabled>Analyze Impact</button>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Impact Report</h3>
+                <button id="copyImpactBtn" class="icon-btn" title="Copy impact report" disabled>Copy</button>
+              </div>
+              <div id="impactReport" class="report empty-state">Run a change analysis to identify affected files, tests, docs, and risks.</div>
+            </section>
+          </div>
+        </section>
+
+        <section id="generate" class="tab">
+          <div class="split">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Generators</h3>
+              </div>
+              <div class="generator-grid">
+                <button class="generator" data-kind="readme" disabled>
+                  <strong>README Onboarding</strong>
+                  <span>Architecture, setup hints, and first files to inspect.</span>
+                </button>
+                <button class="generator" data-kind="tests" disabled>
+                  <strong>Test Plan</strong>
+                  <span>High-value tests inferred from code paths and risk hotspots.</span>
+                </button>
+                <button class="generator" data-kind="review" disabled>
+                  <strong>Bob Review Prompt</strong>
+                  <span>Repo-aware prompt for IBM Bob code review mode.</span>
+                </button>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Generated Output</h3>
+                <button id="copyGeneratedBtn" class="icon-btn" title="Copy generated output" disabled>Copy</button>
+              </div>
+              <pre id="generatedOutput" class="markdown empty-state">Choose a generator after indexing a repository.</pre>
+            </section>
+          </div>
+        </section>
+
+        <section id="bob" class="tab">
+          <section class="panel full">
+            <div class="panel-head">
+              <h3>IBM Bob Submission Packet</h3>
+              <button id="copyBobBtn" class="icon-btn" title="Copy IBM Bob packet" disabled>Copy</button>
+            </div>
+            <div class="bob-layout">
+              <div>
+                <h4>How RepoPilot uses Bob</h4>
+                <ul class="checklist">
+                  <li>Exports repo-aware prompts for Bob IDE chat and code review.</li>
+                  <li>Includes a custom Bob mode in <code>.bob/</code> for repeatable repo audits.</li>
+                  <li>Produces a hackathon-ready report showing Bob-assisted workflow evidence.</li>
+                </ul>
+              </div>
+              <pre id="bobPacket" class="markdown empty-state">Load a repository to prepare the Bob report packet.</pre>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="answerTemplate">
+      <article class="answer-card">
+        <div class="answer-meta"></div>
+        <div class="answer-body"></div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
