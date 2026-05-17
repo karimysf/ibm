@@ -36,13 +36,6 @@ Use this checklist before submitting RepoPilot to the IBM Bob hackathon.
 - [ ] Test strategy review with `RepoPilot Test Strategist`.
 - [ ] Submission draft with `RepoPilot Submission Writer`.
 
-## Optional watsonx.ai Evidence
-
-- [ ] watsonx.ai Prompt Lab was used only for low-risk summarization/polish.
-- [ ] Prompt Lab session or exported asset was saved.
-- [ ] No watsonx.ai API key is committed.
-- [ ] No out-of-scope model was used.
-
 ## Claims To Verify Before Submission
 
 - [ ] Number of API routes in the demo repository.
@@ -56,8 +49,8 @@ Use this checklist before submitting RepoPilot to the IBM Bob hackathon.
 
 ```text
 bob_sessions/
-submission/repopilot-bob-report-automate.md
-submission/slides.pdf
-submission/demo-video-link.txt
-watsonx_prompts/
+submission/repopilot-bob-report-creative-studio.md
+submission/IBM_BOB_HACKATHON_SUBMISSION.md
+submission/DEMO_SCRIPT_5_MIN.md
+submission/slides/repopilot-presentation.pptx
 ```

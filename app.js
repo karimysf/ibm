@@ -753,7 +753,10 @@ function appendAnswer(question, answer) {
   const template = $("answerTemplate").content.cloneNode(true);
   template.querySelector(".answer-meta").textContent = question;
   template.querySelector(".answer-body").innerHTML = markdownToHtml(answer);
-  els.answers.prepend(template);
+  els.answers.append(template);
+  requestAnimationFrame(() => {
+    els.answers.scrollTop = els.answers.scrollHeight;
+  });
 }
 
 function buildImpactReport(selectedPath, description) {
